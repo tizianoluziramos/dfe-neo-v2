@@ -1186,6 +1186,9 @@ confirm_menu(){ # <--- Определение функции [Аругменто
 }; export -f confirm_menu
 
 add_custom_rc_line_to_inirc_and_add_files(){ # <--- Определение функции передается $1 файл куда сделать запись
+    if grep -qF 'mkdir /data/vendor/mcRegistry 0775 system system' "$full_path_to_vendor_folder/etc/init/tee.rc" 2>/dev/null ; then
+        echo -e "\non post-fs-data # DFE-NEO-INITS_LINES\n    mkdir /data/vendor/mcRegistry 0775 system system # DFE-NEO-INITS_LINES\n    restorecon /data/vendor/mcRegistry # DFE-NEO-INITS_LINES" >> "$1"
+    fi
     if $SAFETY_NET_FIX_PATCH || $HIDE_NOT_ENCRYPTED || $INJECT_CUSTOM_DENYLIST_IN_BOOT || $ZYGISK_TURN_ON_IN_BOOT || [[ -n $CUSTOM_SETPROP ]] ; then
         my_print "- $word62"
         if $INJECT_CUSTOM_DENYLIST_IN_BOOT || $ZYGISK_TURN_ON_IN_BOOT ; then
